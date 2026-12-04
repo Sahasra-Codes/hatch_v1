@@ -1,6 +1,7 @@
 node_modules/
 .npm-cache/
 .next/
+.vite/
 out/
 *.tsbuildinfo
 .env*
@@ -10,3 +11,5 @@ dist/
 .venv/
 __pycache__/
 .pip-cache/
+
+backend/hatch.sqlite3*

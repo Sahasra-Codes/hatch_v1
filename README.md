@@ -101,7 +101,7 @@ A global ecosystem where builders can discover their teammates, cofounders, and 
 Use Node.js 24 and Python 3.11 or newer. Install the frontend and backend dependencies from the repository root.
 
 ```powershell
-npm.cmd ci
+npm.cmd --prefix frontend ci
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 ```
@@ -113,11 +113,11 @@ Start FastAPI and Vite in separate terminals.
 ```
 
 ```powershell
-npm.cmd run dev
+npm.cmd --prefix frontend run dev
 ```
 
 Vite serves the frontend on port 5173 and proxies `/api` to FastAPI on port 8000. Check `/api/health` through Vite or open `/docs` directly on FastAPI for the API explorer. On macOS and Linux, use `npm` and `.venv/bin/python`.
 
-Copy `.env.example` to `.env.local` if you need a different local API target or have hosted account URLs. Set `VITE_HATCH_LOGIN_URL` and `VITE_HATCH_SIGNUP_URL` before building to enable those destinations.
+Copy `frontend/.env.example` to `frontend/.env.local` to override the local API target. The login and signup pages use the FastAPI service. Accounts are stored in `backend/hatch.sqlite3` by default. Set `HATCH_AUTH_DB` on the backend to use a different persistent database path.
 
-Run `npm run lint`, `npm run typecheck`, and `npm run build` to verify the frontend. The production build goes to `dist/`. Configure your production host to serve the Vite entry page for `/account` and forward `/api/*` to the FastAPI service.
+From the repository root, run `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, and `npm --prefix frontend run build` to verify the frontend. The production build goes to `frontend/dist/`. Configure your production host to serve the Vite entry page for `/login` and `/signup` and forward `/api/*` to the FastAPI service.

@@ -1,0 +1,44 @@
+.auth-match-left {
+  --match-offset: -12%;
+  --match-tilt: -6deg;
+  --match-start-tilt: -14deg;
+}
+
+.auth-match-right {
+  --match-offset: 12%;
+  --match-tilt: 6deg;
+  --match-start-tilt: 14deg;
+}
+
+.auth-match-card {
+  transform: rotate(var(--match-tilt));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-match-card {
+    animation: auth-match-arrive 620ms cubic-bezier(0.21, 0.8, 0.3, 1) both;
+  }
+
+  .auth-match-right {
+    animation-delay: 100ms;
+  }
+
+  .auth-match-badge {
+    animation: auth-match-reveal 420ms 570ms cubic-bezier(0.23, 1, 0.37, 1) both;
+  }
+}
+
+@keyframes auth-match-arrive {
+  from {
+    transform: translate(var(--match-offset), 14px)
+      rotate(var(--match-start-tilt));
+    opacity: 0;
+  }
+}
+
+@keyframes auth-match-reveal {
+  from {
+    transform: translateY(7px) scale(0.85);
+    opacity: 0;
+  }
+}

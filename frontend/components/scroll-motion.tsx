@@ -1,12 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useEffect } from "react";
 
 const revealTargets = [
-  ".hero-copy > *",
   ".mission-layout > *",
   ".discovery h2",
-  ".match-preview",
   ".builder-section > *",
   ".github-concept .activity-grid",
   ".final-cta > .container > *",

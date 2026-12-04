@@ -1,4 +1,4 @@
-﻿# Hatch — Tech Stack & Engineering Plan
+# Hatch — Tech Stack & Engineering Plan
 
 The current workspace contains a React landing page and a FastAPI service with a health endpoint. See the [local development instructions](README.md#local-development) for commands and environment settings.
 
@@ -13,7 +13,7 @@ The current workspace contains a React landing page and a FastAPI service with a
 | API server | Uvicorn | Runs the FastAPI application |
 | Code quality | ESLint, TypeScript, and Prettier | Linting, type checking, and formatting |
 
-The frontend starts at `index.html` and `app/main.tsx`. Landing sections live in `components/`. The API starts at `backend/main.py`. Vite proxies relative `/api` requests to the backend during development and preview.
+The frontend starts at `frontend/index.html` and `frontend/app/main.tsx`. Landing sections live in `frontend/components/`. The API starts at `backend/main.py`. Vite proxies relative `/api` requests to the backend during development and preview.
 
 Account links use public hosted URLs set at build time. Keep credentials and API secrets in the backend environment. The swipe demo uses sample profiles, and the contribution chart uses illustrative data.
 

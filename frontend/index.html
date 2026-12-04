@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find your people. Build what's next with Hatch."
+    />
+    <link rel="icon" href="/app/icon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        let storedTheme;
+        try {
+          storedTheme = localStorage.getItem("hatch-theme");
+        } catch {}
+        const root = document.documentElement;
+        if (storedTheme === "light" || storedTheme === "dark") {
+          root.dataset.theme = storedTheme;
+          root.setAttribute("data-theme-manual", "");
+        } else {
+          root.dataset.theme = matchMedia("(prefers-color-scheme: dark)")
+            .matches
+            ? "dark"
+            : "light";
+        }
+      })();
+    </script>
+    <title>Hatch — Big Ideas Hatch Together</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/app/main.tsx"></script>
+  </body>
+</html>
