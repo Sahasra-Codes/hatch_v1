@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { accountLinks } from "@/lib/site-content";
+import { SignupHive } from "./signup-hive";
 import { ThemeToggle } from "./theme-toggle";
 import "./auth-animation.css";
 
@@ -57,7 +58,11 @@ export function AuthPage({ mode }: { mode: Mode }) {
     <main
       id="main-content"
       tabIndex={-1}
-      className="grid min-h-dvh grid-cols-1 bg-background lg:grid-cols-[1fr_0.94fr]"
+      className={
+        signup
+          ? "grid min-h-dvh grid-cols-1 bg-background min-[900px]:grid-cols-[1fr_0.94fr]"
+          : "grid min-h-dvh grid-cols-1 bg-background lg:grid-cols-[1fr_0.94fr]"
+      }
     >
       <div className="flex min-w-0 flex-col px-6 py-6 sm:px-12 sm:py-9 lg:px-14">
         <div className="flex items-center justify-between gap-4">
@@ -94,10 +99,10 @@ export function AuthPage({ mode }: { mode: Mode }) {
                 {signup ? "Your account is ready." : "You’re logged in."}
               </p>
               <a
-                href="/"
+                href="/dashboard"
                 className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#713be2] px-5 py-3 font-semibold text-white hover:bg-[#5d27cd]"
               >
-                Continue to Hatch <ArrowRight size={18} aria-hidden="true" />
+                Go to dashboard <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
           ) : (
@@ -162,42 +167,48 @@ export function AuthPage({ mode }: { mode: Mode }) {
           )}
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="relative isolate mx-3 mb-3 grid min-h-64 place-items-center overflow-hidden rounded-[2rem] bg-[#f1e9ff] dark:bg-[#271b38] sm:mx-5 sm:mb-5 lg:my-4 lg:mr-4 lg:ml-0"
-      >
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,white_0%,transparent_65%),radial-gradient(ellipse_at_90%_100%,#efd3eb_0%,transparent_58%)] dark:bg-[radial-gradient(ellipse_at_50%_42%,#493066_0%,transparent_67%),radial-gradient(ellipse_at_90%_100%,#3d243c_0%,transparent_58%)]" />
-        <div className="grid w-full justify-items-center px-6 py-7 text-center">
-          <div className="relative isolate mx-auto grid w-full max-w-[25rem] grid-cols-2 gap-2 px-2 pt-5 pb-12 sm:gap-4 sm:px-4 sm:pt-10 sm:pb-16">
-            <div className="auth-match-card auth-match-left grid min-w-0 justify-items-start gap-2 rounded-2xl border border-(--border) bg-(--surface-raised) p-3 text-left shadow-[0_16px_32px_#27134124] sm:gap-3 sm:p-5">
-              <span className="grid size-9 place-items-center rounded-xl bg-(--accent-soft) text-accent sm:size-11">
-                <Code2 size={21} />
-              </span>
-              <span className="text-sm font-bold sm:text-base">Developer</span>
-              <span className="rounded-md bg-(--surface) px-2 py-1 text-xs text-(--text-secondary)">
-                React
-              </span>
+      {signup ? (
+        <SignupHive />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="relative isolate mx-3 mb-3 grid min-h-64 place-items-center overflow-hidden rounded-[2rem] bg-[#f1e9ff] dark:bg-[#271b38] sm:mx-5 sm:mb-5 lg:my-4 lg:mr-4 lg:ml-0"
+        >
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,white_0%,transparent_65%),radial-gradient(ellipse_at_90%_100%,#efd3eb_0%,transparent_58%)] dark:bg-[radial-gradient(ellipse_at_50%_42%,#493066_0%,transparent_67%),radial-gradient(ellipse_at_90%_100%,#3d243c_0%,transparent_58%)]" />
+          <div className="grid w-full justify-items-center px-6 py-7 text-center">
+            <div className="relative isolate mx-auto grid w-full max-w-[25rem] grid-cols-2 gap-2 px-2 pt-5 pb-12 sm:gap-4 sm:px-4 sm:pt-10 sm:pb-16">
+              <div className="auth-match-card auth-match-left grid min-w-0 justify-items-start gap-2 rounded-2xl border border-(--border) bg-(--surface-raised) p-3 text-left shadow-[0_16px_32px_#27134124] sm:gap-3 sm:p-5">
+                <span className="grid size-9 place-items-center rounded-xl bg-(--accent-soft) text-accent sm:size-11">
+                  <Code2 size={21} />
+                </span>
+                <span className="text-sm font-bold sm:text-base">
+                  Developer
+                </span>
+                <span className="rounded-md bg-(--surface) px-2 py-1 text-xs text-(--text-secondary)">
+                  React
+                </span>
+              </div>
+              <div className="auth-match-card auth-match-right grid min-w-0 justify-items-start gap-2 rounded-2xl border border-(--border) bg-(--surface-raised) p-3 text-left shadow-[0_16px_32px_#27134124] sm:gap-3 sm:p-5">
+                <span className="grid size-9 place-items-center rounded-xl bg-[#f8e2ef] text-[#823467] sm:size-11 dark:bg-[#482841] dark:text-[#f3b4df]">
+                  <PenTool size={21} />
+                </span>
+                <span className="text-sm font-bold sm:text-base">Designer</span>
+                <span className="rounded-md bg-(--surface) px-2 py-1 text-xs text-(--text-secondary)">
+                  Figma
+                </span>
+              </div>
+              <div className="absolute inset-x-0 bottom-7 flex justify-center sm:bottom-9">
+                <span className="auth-match-badge inline-flex items-center gap-2 rounded-full bg-[#6230cf] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-[0_6px_18px_#6230cf48] sm:text-sm">
+                  <Sparkles size={15} /> It’s a match
+                </span>
+              </div>
             </div>
-            <div className="auth-match-card auth-match-right grid min-w-0 justify-items-start gap-2 rounded-2xl border border-(--border) bg-(--surface-raised) p-3 text-left shadow-[0_16px_32px_#27134124] sm:gap-3 sm:p-5">
-              <span className="grid size-9 place-items-center rounded-xl bg-[#f8e2ef] text-[#823467] sm:size-11 dark:bg-[#482841] dark:text-[#f3b4df]">
-                <PenTool size={21} />
-              </span>
-              <span className="text-sm font-bold sm:text-base">Designer</span>
-              <span className="rounded-md bg-(--surface) px-2 py-1 text-xs text-(--text-secondary)">
-                Figma
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-7 flex justify-center sm:bottom-9">
-              <span className="auth-match-badge inline-flex items-center gap-2 rounded-full bg-[#6230cf] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-[0_6px_18px_#6230cf48] sm:text-sm">
-                <Sparkles size={15} /> It’s a match
-              </span>
-            </div>
+            <p className="max-w-[15ch] text-2xl font-bold leading-tight tracking-tight text-[#31204b] dark:text-[#f3e8ff] sm:text-3xl">
+              Big ideas hatch together.
+            </p>
           </div>
-          <p className="max-w-[15ch] text-2xl font-bold leading-tight tracking-tight text-[#31204b] dark:text-[#f3e8ff] sm:text-3xl">
-            Big ideas hatch together.
-          </p>
         </div>
-      </div>
+      )}
     </main>
   );
 }

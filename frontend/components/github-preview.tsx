@@ -34,7 +34,6 @@ export function GitHubPreview() {
             <i />
           </div>
         </div>
-        <figcaption>Sample GitHub contribution activity</figcaption>
       </figure>
     </section>
   );

@@ -191,27 +191,6 @@ p {
 .activity-grid [data-level="4"] {
   background: var(--accent);
 }
-.mission {
-  border-block: 1px solid var(--border);
-  background: var(--surface);
-}
-.mission-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: center;
-}
-.mission h2 {
-  margin-bottom: 28px;
-}
-.mission p:not(.eyebrow) {
-  max-width: 560px;
-}
-.mission .mission-signoff {
-  margin-top: 24px;
-  font-size: 13px;
-  color: var(--accent);
-}
 .community {
   border-block: 1px solid var(--border);
   background: var(--surface);
@@ -323,10 +302,6 @@ figcaption {
 @media (max-width: 800px) {
   .section-pad {
     padding-block: 72px;
-  }
-  .mission-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
   }
   .builder-section {
     grid-template-columns: 1fr;
@@ -475,71 +450,6 @@ figcaption {
   margin-top: 28px;
 }
 
-.swipe-preview {
-  margin: 0;
-  padding: 22px clamp(16px, 4vw, 32px);
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.swipe-card {
-  border: 1px solid rgb(255 255 255 / 74%);
-  background: linear-gradient(145deg, #fcf9ff, #f1e7fb);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 70%),
-    0 6px 18px rgb(60 31 102 / 10%);
-  backdrop-filter: blur(12px);
-}
-
-.swipe-avatar {
-  background-color: #ddd0ef;
-  background-size: 200% 100%;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .swipe-card {
-    --swipe-exit: -42%;
-    --swipe-angle: -9deg;
-    animation: founder-card-loop 8s linear infinite;
-  }
-
-  .swipe-card + .swipe-card {
-    --swipe-exit: 42%;
-    --swipe-angle: 9deg;
-    animation-delay: -4s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .swipe-card + .swipe-card {
-    visibility: hidden;
-  }
-}
-
-@keyframes founder-card-loop {
-  0%, 100% {
-    transform: translateY(0) rotate(0);
-    opacity: 1;
-  }
-
-  39% {
-    transform: translateY(-4px) rotate(-1deg);
-    opacity: 1;
-  }
-
-  53%, 74% {
-    transform: translate(var(--swipe-exit), 9px) rotate(var(--swipe-angle));
-    opacity: 0;
-  }
-
-  88% {
-    transform: translateY(10px) scale(0.96) rotate(3deg);
-    opacity: 0;
-  }
-}
-
-
 .discovery {
   text-align: center;
 }
@@ -655,11 +565,6 @@ figcaption {
   --accent-soft: #352449;
   --border: #473654;
   color-scheme: dark;
-}
-
-[data-theme="dark"] .swipe-card {
-  border-color: var(--border);
-  background: linear-gradient(145deg, #30233f, #251b32);
 }
 
 [data-theme="dark"] .profession-marquee {

@@ -151,7 +151,7 @@ def session(
         with closing(connect()) as db:
             account = db.execute(
                 """
-                SELECT accounts.name FROM sessions
+                SELECT accounts.id, accounts.name FROM sessions
                 JOIN accounts ON accounts.id = sessions.account_id
                 WHERE token_hash = ? AND expires > ?
                 """,
@@ -159,5 +159,20 @@ def session(
             ).fetchone()
             if account:
                 response.headers["Cache-Control"] = "no-store"
-                return {"name": account["name"]}
+                return {"id": account["id"], "name": account["name"]}
     raise HTTPException(401, "Log in to continue.", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/auth/logout", status_code=204)
+def logout(request: Request, response: Response) -> None:
+    token = request.cookies.get(SESSION_COOKIE)
+    if token:
+        with closing(connect()) as db, db:
+            db.execute("DELETE FROM sessions WHERE token_hash = ?", (token_hash(token),))
+    response.delete_cookie(
+        SESSION_COOKIE,
+        httponly=True,
+        secure=request.url.scheme == "https",
+        samesite="lax",
+    )
+    response.headers["Cache-Control"] = "no-store"

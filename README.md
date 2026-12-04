@@ -120,4 +120,4 @@ Vite serves the frontend on port 5173 and proxies `/api` to FastAPI on port 8000
 
 Copy `frontend/.env.example` to `frontend/.env.local` to override the local API target. The login and signup pages use the FastAPI service. Accounts are stored in `backend/hatch.sqlite3` by default. Set `HATCH_AUTH_DB` on the backend to use a different persistent database path.
 
-From the repository root, run `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, and `npm --prefix frontend run build` to verify the frontend. The production build goes to `frontend/dist/`. Configure your production host to serve the Vite entry page for `/login` and `/signup` and forward `/api/*` to the FastAPI service.
+From the repository root, run `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, and `npm --prefix frontend run build` to verify the frontend. The production build goes to `frontend/dist/`. Configure your production host to serve the Vite entry page for `/login`, `/signup`, and `/dashboard` and forward `/api/*` to the FastAPI service.

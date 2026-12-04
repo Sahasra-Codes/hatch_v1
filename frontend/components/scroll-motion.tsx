@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const revealTargets = [
-  ".mission-layout > *",
+  ".how-it-works-step",
   ".discovery h2",
   ".builder-section > *",
   ".github-concept .activity-grid",

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import Home from "./page";
 import { LoginPage } from "./login/page";
 import { SignupPage } from "./signup/page";
+import { DashboardPage } from "./dashboard/page";
 import "./globals.css";
 
 const pathname = window.location.pathname.replace(/\/$/, "");
@@ -19,7 +20,11 @@ if (pathname === "/account") {
       ? LoginPage
       : pathname === "/signup"
         ? SignupPage
-        : Home;
+        : pathname === "/dashboard"
+          ? DashboardPage
+          : Home;
+
+  if (Page === DashboardPage) document.title = "Dashboard | Hatch";
 
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
